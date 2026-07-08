@@ -1,0 +1,116 @@
+# fatberg-watch .gitignore
+# started this at like 1am after the city hit Marisol's place with a $4000 fine
+# do NOT commit the PDF exports, Hassan almost got us fired last time
+
+# python junk
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# venv stuff — we have three different names because of course we do
+venv/
+.venv/
+env/
+ENV/
+fatberg_env/
+fog_env/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+# TODO: get coverage above 40% before the Q3 review (lol)
+
+# node (the dashboard frontend, don't ask why it's in the same repo)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+
+# build output
+/frontend/build/
+/frontend/dist/
+.next/
+out/
+
+# الله يستر — never again
+# DO NOT commit .env
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+config.local.py
+local_settings.py
+
+# FOG manifest PDFs — these get generated per inspection run
+# they have restaurant names and violation codes in the filename, GDPR thing maybe??
+# Dmitri said don't push them, I agree
+reports/output/*.pdf
+fog_manifests/
+generated_pdfs/
+*.fog.pdf
+inspection_exports/
+
+# database
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+db_dumps/
+
+# OS garbage
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# mypy / type stuff
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# celery (the job queue for scheduled inspections, see #441)
+celerybeat-schedule
+celerybeat.pid
+
+# logs — 절대로 커밋하지 마
+*.log
+logs/
+fog_runner.log
+
+# uploads (grease trap photos from the field team)
+uploads/
+media/local/
+static/collected/
